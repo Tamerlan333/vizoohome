@@ -5,7 +5,7 @@ import PropertyCard from "@/components/PropertyCard";
 import PropertyMap from "@/components/PropertyMap";
 import { AreaGate, AreaProvider, AreaResults, ClearAreaLink } from "@/components/AreaResults";
 import { getI18n } from "@/lib/i18n/server";
-import { PAGE_SIZE } from "@/lib/properties";
+import { PAGE_SIZE } from "@/lib/listings";
 import { listMapProperties } from "@/lib/map-properties";
 import { MAP_LIMIT, pagePolygonResults, type MapProperty, type MapResult } from "@/lib/map-query";
 import { areaParamOf } from "@/lib/area-results";

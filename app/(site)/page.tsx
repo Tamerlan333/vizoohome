@@ -1,7 +1,7 @@
 import PropertySearch from "@/components/PropertySearch";
 import PropertyCard from "@/components/PropertyCard";
 import { getI18n } from "@/lib/i18n/server";
-import { listPublished } from "@/lib/properties";
+import { listPublished } from "@/lib/listings";
 import ServicesSection from "@/components/ServicesSection";
 export const metadata = { title: "VizooHome | Premium əmlak saytı" };
 export default async function Home() {

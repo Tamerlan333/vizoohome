@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import PropertyDetail from "@/components/PropertyDetail";
 import { getI18n } from "@/lib/i18n/server";
-import { getBySlug, getRelated } from "@/lib/properties";
+import { getBySlug, getRelated } from "@/lib/listings";
 import { descOf, titleOf } from "@/lib/property-utils";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

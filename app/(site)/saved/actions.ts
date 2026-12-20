@@ -1,5 +1,5 @@
 "use server";
-import { getByIds } from "@/lib/properties";
+import { getByIds } from "@/lib/listings";
 import type { Property } from "@/lib/property-utils";
 const ID = /^[A-Za-z0-9._-]{1,128}$/;
 /** Public data only: the client uses the published perspective, so unpublished listings are never returned. */

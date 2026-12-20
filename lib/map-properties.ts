@@ -1,5 +1,7 @@
 
 import { sanityFetch } from "@/lib/sanity/client";
+import { listMapListings } from "@/lib/listings";
+import { supabaseConfigured } from "@/lib/supabase/env";
 import {
   MAP_QUERY,
   buildMapParams,
@@ -29,9 +31,12 @@ export async function listMapProperties(
     };
   }
 
+  if (supabaseConfigured) return listMapListings(filters, polygon);
+
   const raw = await sanityFetch<MapRaw>(
     MAP_QUERY,
-    buildMapParams(filters, polygon)
+    buildMapParams(filters, polygon),
+    { items: [], inBox: 0, missingCoords: 0 }
   );
 
   return resolveMapResults(raw, polygon);

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { allSlugs } from "@/lib/properties";
+import { allSlugs } from "@/lib/listings";
 import { siteConfig } from "@/lib/config";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const rows = await allSlugs();

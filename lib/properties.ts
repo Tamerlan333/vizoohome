@@ -13,10 +13,10 @@ export const PROJ = `{${FIELDS},"photoCount":count(coalesce(photos,[])[defined(a
 export const PROJ_DETAIL = `{${BASE},contactPhone}`;
 export async function listPublished(f: Partial<SearchParams>) {
   if (f.badLocation) return { rows: [] as Property[], total: 0 }; // malformed location filter: show nothing, never everything
-  const r = await sanityFetch<{ items: Property[]; total: number }>(`{"items":*[${FILTER}]|order(featured desc,_createdAt desc)[$from...$to]${PROJ},"total":count(*[${FILTER}])}`, buildParams(f));
+  const r = await sanityFetch<{ items: Property[]; total: number }>(`{"items":*[${FILTER}]|order(featured desc,_createdAt desc)[$from...$to]${PROJ},"total":count(*[${FILTER}])}`, buildParams(f), { items: [], total: 0 });
   return { rows: r.items, total: r.total };
 }
-export const getBySlug = (slug: string) => sanityFetch<Property | null>(`*[_type=="property" && slug.current==$slug][0]${PROJ_DETAIL}`, { slug });
-export const getRelated = (p: Property) => sanityFetch<Property[]>(`*[_type=="property" && defined(slug.current) && _id!=$id && transaction==$tx && propertyType in $types][0...3]${PROJ}`, { id: p._id, tx: p.transaction, types: expandType(p.propertyType === "house" || p.propertyType === "villa" ? "yard-house" : p.propertyType) });
-export const getByIds = (ids: string[]) => sanityFetch<Property[]>(`*[_type=="property" && defined(slug.current) && _id in $ids]${PROJ}`, { ids });
-export const allSlugs = () => sanityFetch<{ slug: string; _updatedAt: string }[]>(`*[_type=="property" && defined(slug.current)]{"slug":slug.current,_updatedAt}`);
+export const getBySlug = (slug: string) => sanityFetch<Property | null>(`*[_type=="property" && slug.current==$slug][0]${PROJ_DETAIL}`, { slug }, null);
+export const getRelated = (p: Property) => sanityFetch<Property[]>(`*[_type=="property" && defined(slug.current) && _id!=$id && transaction==$tx && propertyType in $types][0...3]${PROJ}`, { id: p._id, tx: p.transaction, types: expandType(p.propertyType === "house" || p.propertyType === "villa" ? "yard-house" : p.propertyType) }, []);
+export const getByIds = (ids: string[]) => sanityFetch<Property[]>(`*[_type=="property" && defined(slug.current) && _id in $ids]${PROJ}`, { ids }, []);
+export const allSlugs = () => sanityFetch<{ slug: string; _updatedAt: string }[]>(`*[_type=="property" && defined(slug.current)]{"slug":slug.current,_updatedAt}`, {}, []);

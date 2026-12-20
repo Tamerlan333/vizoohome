@@ -1,0 +1,12 @@
+import Link from "next/link";
+import { getI18n } from "@/lib/i18n/server";
+export async function generateMetadata() { const { t } = await getI18n(); return { title: `${t("pay.failed.title")} | VizooHome`, robots: { index: false } }; }
+/** ePoint's error redirect. No parameters are documented, so nothing here is trusted: a failed or cancelled payment simply adds no credits. */
+export default async function PaymentFailedPage() {
+  const { t } = await getI18n();
+  return (<div className="mx-auto max-w-md px-4 py-16 text-center">
+    <div aria-hidden="true" className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-soft text-3xl font-bold text-red-600">✕</div>
+    <h1 className="mt-5 text-3xl font-bold text-navy">{t("pay.failed.title")}</h1><p className="mt-2 text-mute">{t("pay.failed.text")}</p>
+    <div className="mt-8 flex justify-center gap-3"><Link href="/new-listing" className="rounded-lg bg-amber px-5 py-3 font-semibold text-navy">{t("pay.retry")}</Link><Link href="/" className="rounded-lg border border-line px-5 py-3 font-semibold text-ink">{t("pay.home")}</Link></div>
+  </div>);
+}
