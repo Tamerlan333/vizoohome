@@ -1,5 +1,7 @@
 # VizooHome: setup for beginners (Windows)
 
+
+
 ## One-time setup
 1. Install Node.js LTS from https://nodejs.org (accept the defaults), then restart your computer.
 2. Unzip the project. In the project folder, click the address bar, type `cmd`, press Enter.
