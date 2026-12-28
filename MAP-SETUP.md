@@ -1,5 +1,7 @@
 # Studio map pin-picker: setup and testing (Stage B2)
 
+
+
 The property "Xəritədə dəqiq yer (pin)" field now has a **"Xəritədə seç"** button. It opens a MapLibre map where you click (or drag the pin) to set the position. Typing or pasting coordinates still works exactly as before. The map is only loaded when you click the button.
 
 ## 1. Install the map library (once)
