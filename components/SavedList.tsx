@@ -24,7 +24,7 @@ export default function SavedList() {
   const visible = items.filter((p) => ids.includes(p._id)); const missing = gone.filter((id) => ids.includes(id));
   return (<>
     {missing.length > 0 && <p className="mb-4 flex flex-wrap items-center gap-3 rounded-lg bg-soft px-4 py-2 text-sm">{t("saved.missing", { n: missing.length })}<button className="underline" onClick={() => removeSaved(missing)}>{t("saved.cleanup")}</button></p>}
-    {visible.length === 0 ? (<div className="anim-up rounded-2xl border border-line bg-soft px-6 py-14 text-center"><Heart className="mx-auto h-10 w-10 text-amber" aria-hidden /><p className="mt-4 text-lg font-semibold text-navy">{t("saved.empty")}</p><p className="mt-1 text-sm text-mute">{t("saved.emptyHint")}</p>
-      <Link href="/properties" className="mt-6 inline-block rounded-lg bg-amber px-5 py-3 font-semibold text-navy transition hover:brightness-95 active:scale-[.97]">{t("saved.browse")}</Link></div>)
-      : <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{visible.map((p, i) => <PropertyCard key={p._id} p={p} index={i} />)}</div>}</>);
+    {visible.length === 0 ? (<div className="anim-up rounded-2xl border border-line bg-soft px-6 py-14 text-center max-md:px-4 max-md:py-8"><Heart className="mx-auto h-10 w-10 text-amber max-md:h-8 max-md:w-8" aria-hidden /><p className="mt-4 text-lg font-semibold text-navy max-md:mt-3 max-md:text-base">{t("saved.empty")}</p><p className="mt-1 text-sm text-mute">{t("saved.emptyHint")}</p>
+      <Link href="/properties" className="mt-6 inline-block rounded-lg bg-amber px-5 py-3 font-semibold text-navy transition hover:brightness-95 active:scale-[.97] max-md:mt-4 max-md:px-4 max-md:py-2.5 max-md:text-sm">{t("saved.browse")}</Link></div>)
+      : <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-md:gap-4">{visible.map((p, i) => <PropertyCard key={p._id} p={p} index={i} />)}</div>}</>);
 }

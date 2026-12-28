@@ -10,7 +10,7 @@ function useMobile() {
   return useSyncExternalStore((cb) => { const m = window.matchMedia(MQ); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); }, () => window.matchMedia(MQ).matches, () => false);
 }
 function Box({ state, label, onChange, strong, hint }: { state: CheckState; label: string; onChange: () => void; strong?: boolean; hint?: string }) {
-  return (<label className="flex min-h-[44px] flex-1 cursor-pointer items-center gap-3 rounded-md px-2 text-sm transition-colors hover:bg-soft">
+  return (<label className="flex min-h-[44px] flex-1 cursor-pointer items-center gap-3 rounded-md px-2 text-sm transition-colors hover:bg-soft max-md:min-h-10">
     <input type="checkbox" className="h-5 w-5 shrink-0 accent-amber" checked={state === "checked"} ref={(el) => { if (el) el.indeterminate = state === "partial"; }} onChange={onChange} />
     <span className={strong ? "font-semibold text-navy" : ""}>{label}{hint && <span className="ml-2 text-xs font-normal text-mute">{hint}</span>}</span></label>);
 }
@@ -38,13 +38,13 @@ export default function LocationPicker({ value, onChange }: { value: Selection; 
     if (!selfHit && !shown.length) return null;
     const isOpen = expanded.includes(id) || !!fq;
     return (<li key={id}><div className="flex items-center"><Box state={districtState(cur, id)} label={label} strong onChange={() => commit(toggleDistrict(cur, id))} />
-      <button type="button" onClick={() => toggleOpen(id)} aria-expanded={isOpen} aria-label={t(isOpen ? "loc.collapse" : "loc.expand", { name: label })} className="grid h-11 w-11 shrink-0 place-items-center rounded-md hover:bg-soft"><ChevronRight className={`h-4 w-4 transition-transform duration-150 ${isOpen ? "rotate-90" : ""}`} aria-hidden /></button></div>
+      <button type="button" onClick={() => toggleOpen(id)} aria-expanded={isOpen} aria-label={t(isOpen ? "loc.collapse" : "loc.expand", { name: label })} className="grid h-11 w-11 shrink-0 place-items-center rounded-md hover:bg-soft max-md:h-10"><ChevronRight className={`h-4 w-4 transition-transform duration-150 ${isOpen ? "rotate-90" : ""}`} aria-hidden /></button></div>
       {isOpen && <ul className="ml-6 border-l border-line pl-2">{shown.map((k) => <li key={k.id}><Box state={isSettlementChecked(cur, k.id) ? "checked" : "none"} label={k.label} onChange={() => commit(toggleSettlement(cur, k.id))} /></li>)}</ul>}</li>);
   };
   const tabs: [Tab, string][] = [["baku", t("loc.tabBaku")], ["metro", t("loc.tabMetro")], ["other", t("loc.tabOther")]];
   const metroShown = METRO.filter((x) => m(x.label));
   const body = (<>
-    <div className="px-3 pt-3"><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("search.find")} aria-label={t("search.find")} autoFocus enterKeyHint="search" className="w-full rounded-lg border border-line px-3 py-2.5 text-base md:text-sm" /></div>
+    <div className="px-3 pt-3"><input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("search.find")} aria-label={t("search.find")} autoFocus enterKeyHint="search" className="w-full rounded-lg border border-line px-3 py-2.5 text-base md:text-sm max-md:h-10 max-md:py-1.5" /></div>
     <div role="tablist" aria-label={t("loc.tabs")} className="mt-2 flex gap-1 border-b border-line px-3">{tabs.map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`min-h-[44px] border-b-2 px-3 text-sm font-medium transition-colors ${tab === k ? "border-amber text-navy" : "border-transparent text-mute"}`}>{l}</button>)}</div>
     <div role="tabpanel" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-2">
       {tab === "baku" && (<>
@@ -63,18 +63,18 @@ export default function LocationPicker({ value, onChange }: { value: Selection; 
   const footer = (<div className={`flex items-center gap-3 border-t border-line px-3 pt-3 ${mobile ? "pb-[max(0.75rem,env(safe-area-inset-bottom))]" : "pb-3"}`}>
     <button type="button" onClick={() => commit(emptySelection())} className="min-h-[44px] px-2 text-sm text-mute underline">{t("loc.clear")}</button>
     <span className="ml-auto text-sm text-mute" aria-live="polite">{t("loc.selected", { n: countSelected(cur) })}</span>
-    {mobile && <button type="button" onClick={() => close(true)} className="min-h-[48px] rounded-lg bg-amber px-6 font-semibold text-navy active:scale-[.97]">{t("loc.apply")}</button>}</div>);
+    {mobile && <button type="button" onClick={() => close(true)} className="min-h-[48px] rounded-lg bg-amber px-6 font-semibold text-navy active:scale-[.97] max-md:min-h-[44px] max-md:text-sm">{t("loc.apply")}</button>}</div>);
   const n = countSelected(value); const chips = chipsOf(value, lang);
   const name = (c: (typeof chips)[number]) => c.kind === "metro" ? `${t("loc.metroShort")} ${c.label}` : c.detail ? `${c.label} · ${c.detail}` : c.label;
   return (<div ref={root} className="relative" onKeyDown={open && !mobile ? keys : undefined}>
     <span id="loc-l" className="block text-xs font-medium text-mute">{t("search.location")}</span>
-    <button ref={trigger} type="button" aria-haspopup="dialog" aria-expanded={open} aria-labelledby="loc-l" onClick={() => (open ? close(false) : openPanel())} className="mt-1 flex min-h-[44px] w-full items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-left text-sm text-ink">
+    <button ref={trigger} type="button" aria-haspopup="dialog" aria-expanded={open} aria-labelledby="loc-l" onClick={() => (open ? close(false) : openPanel())} className="mt-1 flex min-h-[44px] w-full items-center gap-2 rounded-lg border border-line bg-white px-3 py-2.5 text-left text-sm text-ink max-md:min-h-10 max-md:py-1.5">
       <MapPin className="h-4 w-4 shrink-0 text-amber" aria-hidden />{n === 0 ? <span className="truncate text-mute">{t("search.locationPh")}</span> : <span className="truncate">{n === 1 ? name(chips[0]) : t("loc.selected", { n })}</span>}<ChevronDown className={`ml-auto h-4 w-4 shrink-0 text-mute transition-transform duration-150 ${open ? "rotate-180" : ""}`} aria-hidden /></button>
     {n > 0 && <ul aria-label={t("loc.chips")} className="mt-2 flex max-h-24 flex-wrap gap-2 overflow-y-auto">{chips.map((c) => <li key={`${c.kind}-${c.id}`}><button type="button" onClick={() => onChange(removeChip(value, c.kind, c.id))} aria-label={t("loc.remove", { name: name(c) })} className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-amber bg-amber/10 px-3 py-1 text-xs text-navy transition-colors hover:bg-amber/20">{name(c)}<X className="h-3 w-3" aria-hidden /></button></li>)}</ul>}
     {open && mobile ? (<div ref={dialog} role="dialog" aria-modal="true" aria-label={t("loc.title")} onKeyDown={keys} className="anim-page fixed inset-0 z-50 flex h-[100dvh] flex-col bg-white">
-      <div className="flex items-center justify-between border-b border-line px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]"><h2 className="text-lg font-bold text-navy">{t("loc.title")}</h2>
+      <div className="flex items-center justify-between border-b border-line px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))] max-md:pb-1.5 max-md:pt-[max(0.375rem,env(safe-area-inset-top))]"><h2 className="text-lg font-bold text-navy max-md:text-base">{t("loc.title")}</h2>
         <button type="button" onClick={() => close(false)} aria-label={t("loc.close")} className="grid h-11 w-11 place-items-center rounded-md"><X className="h-5 w-5" aria-hidden /></button></div>
       <div className="flex min-h-0 flex-1 flex-col">{body}</div>{footer}</div>)
-      : (<div className="pnl absolute left-0 z-30 mt-1 flex max-h-[min(32rem,70vh)] w-[min(32rem,calc(100vw-2rem))] flex-col rounded-lg border border-line bg-white shadow-lg" data-open={open} role="dialog" aria-label={t("loc.title")}>{body}{footer}</div>)}
+      : (<div className="pnl absolute left-0 z-30 mt-1 flex max-h-[min(32rem,70vh)] w-[min(32rem,calc(100vw-2rem))] flex-col rounded-lg border border-line bg-white shadow-lg max-md:hidden" data-open={open} role="dialog" aria-label={t("loc.title")}>{body}{footer}</div>)}
   </div>);
 }

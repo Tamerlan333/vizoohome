@@ -11,7 +11,7 @@ export default function Gallery({ photos, title }: { photos: { url: string; alt?
   if (!n) return <p className="text-sm text-mute">{t("d.nophoto")}</p>;
   const src = (u: string, w: number) => `${u}?w=${w}&auto=format`;
   return (<>
-    <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">{photos.map((p, i) => (<li key={p.url} className={i === 0 ? "col-span-2 md:row-span-2" : ""}>
+    <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 max-md:gap-2">{photos.map((p, i) => (<li key={p.url} className={i === 0 ? "col-span-2 md:row-span-2" : ""}>
       <button type="button" onClick={() => setOpen(i)} className="block w-full overflow-hidden rounded-lg bg-slate-200" aria-label={t("g.open", { i: i + 1, n })}>
         <img src={src(p.url, i === 0 ? 1200 : 600)} alt={p.alt || `${title} ${i + 1}`} loading={i === 0 ? "eager" : "lazy"} className="aspect-[3/2] w-full object-cover transition duration-200 hover:scale-[1.03]" /></button></li>))}</ul>
     {open !== null && (<div role="dialog" aria-modal="true" aria-label={title} className="anim-page fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4" onClick={() => setOpen(null)}>

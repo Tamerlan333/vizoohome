@@ -70,8 +70,8 @@ export default async function Results({
   };
 
   return (
-    <div className="mx-auto max-w-site space-y-6 px-4 py-10 md:px-10">
-      <h1 className="text-3xl font-bold text-navy">
+    <div className="mx-auto max-w-site space-y-6 px-4 py-10 md:px-10 max-md:space-y-4 max-md:py-5">
+      <h1 className="text-3xl font-bold text-navy max-md:text-2xl">
         {t("results.title")}
       </h1>
 
@@ -81,7 +81,7 @@ export default async function Results({
         {/* id: scroll target of the home page map shortcut (PropertyMap autoDraw, MAP_SECTION_ID there) */}
         <section id="map-section" aria-label="Elanların xəritəsi" className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-xl font-semibold text-navy">
+            <h2 className="text-xl font-semibold text-navy max-md:text-lg">
               Xəritədə elanlar
             </h2>
             <AreaGate>
@@ -138,7 +138,7 @@ export default async function Results({
               </p>
             )}
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 max-md:gap-4">
               {rows.map((p, i) => (
                 <PropertyCard key={p._id} p={p} index={i} />
               ))}

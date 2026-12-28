@@ -29,7 +29,7 @@ export default function LocationPinPicker({ value, onPick }: { value: { lat: num
     return () => { cancelled = true; map?.remove(); mapRef.current = null; marker.current = null; };
   }, [styleUrl]);
   if (!config.ok) return <p role="status" className="rounded-lg border border-line bg-soft p-3 text-sm text-mute">{t(config.reason === "missing_key" ? "map.missingKey" : "map.invalidKey")}</p>;
-  return (<div><div className="relative overflow-hidden rounded-xl border border-line bg-[#F3F4F6]"><div ref={box} className="h-[320px] w-full" role="region" aria-label={t("f.pin")} />
+  return (<div><div className="relative overflow-hidden rounded-xl border border-line bg-[#F3F4F6]"><div ref={box} className="h-[320px] w-full max-md:h-[260px]" role="region" aria-label={t("f.pin")} />
     {status !== "ready" && <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-mute" role="status">{status === "loading" ? t("map.loading") : t("map.failed")}</div>}</div>
     <p className="mt-2 text-xs text-mute">{value ? `${value.lat}, ${value.lng}` : t("f.pinHint")}</p></div>);
 }

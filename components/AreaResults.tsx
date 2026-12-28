@@ -56,11 +56,11 @@ export function AreaResults({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div role="status" className="anim-up flex flex-col items-center gap-3 rounded-xl border border-dashed border-line bg-white px-6 py-10 text-center">
-      <span className="grid h-12 w-12 place-items-center rounded-full bg-amber/15 text-navy">
-        <MapIcon className="h-6 w-6" aria-hidden />
+    <div role="status" className="anim-up flex flex-col items-center gap-3 rounded-xl border border-dashed border-line bg-white px-6 py-10 text-center max-md:gap-2 max-md:px-4 max-md:py-6">
+      <span className="grid h-12 w-12 place-items-center max-md:h-10 max-md:w-10 rounded-full bg-amber/15 text-navy">
+        <MapIcon className="h-6 w-6 max-md:h-5 max-md:w-5" aria-hidden />
       </span>
-      <h2 className="text-lg font-semibold text-navy">{t("map.empty.title")}</h2>
+      <h2 className="text-lg font-semibold text-navy max-md:text-base">{t("map.empty.title")}</h2>
       <p className="max-w-md text-sm text-mute">{t("map.empty.body")}</p>
     </div>
   );

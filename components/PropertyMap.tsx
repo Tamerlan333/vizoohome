@@ -1083,9 +1083,9 @@ export default function PropertyMap({
   }
 
   const primaryBtn =
-    "flex items-center gap-2 rounded-lg bg-amber px-4 py-2.5 text-sm font-semibold text-navy transition hover:brightness-95 disabled:opacity-50";
+    "flex items-center gap-2 rounded-lg bg-amber px-4 py-2.5 text-sm font-semibold text-navy transition hover:brightness-95 disabled:opacity-50 max-md:gap-1.5 max-md:px-2.5 max-md:text-[13px]";
   const secondaryBtn =
-    "rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-soft disabled:opacity-50";
+    "rounded-lg border border-line bg-white px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-soft disabled:opacity-50 max-md:px-2.5 max-md:text-[13px]";
 
   const pencil = (
     <svg
@@ -1112,7 +1112,7 @@ export default function PropertyMap({
       <div
         ref={toolbarRef}
         key={ui === "drawing" ? "toolbar-drawing" : "toolbar-main"}
-        className="anim-up flex flex-wrap items-center gap-2"
+        className="anim-up flex flex-wrap items-center gap-2 max-md:gap-1.5"
       >
         {ui === "drawing" ? (
           <button
@@ -1143,7 +1143,7 @@ export default function PropertyMap({
                   ui === "editing" ? api.finishEditing() : api.editArea()
                 )
               }
-              className={`rounded-lg border px-4 py-2.5 text-sm font-medium transition disabled:opacity-50 ${
+              className={`rounded-lg border px-4 py-2.5 text-sm font-medium transition disabled:opacity-50 max-md:px-2.5 max-md:text-[13px] ${
                 ui === "editing"
                   ? "border-amber bg-amber/10 text-navy"
                   : "border-line bg-white text-ink hover:bg-soft"
@@ -1189,7 +1189,7 @@ export default function PropertyMap({
       <div className="relative w-full overflow-hidden rounded-2xl bg-slate-100">
         <div
           ref={containerRef}
-          className="h-[420px] w-full md:h-[560px]"
+          className="h-[420px] w-full md:h-[560px] max-md:h-[340px]"
         />
 
         {hintKey && (

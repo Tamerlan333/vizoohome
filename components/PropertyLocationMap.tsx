@@ -91,7 +91,7 @@ export default function PropertyLocationMap({ lat, lng, title }: { lat: number; 
 
   return (
     <div className="relative mt-3 w-full overflow-hidden rounded-2xl border border-line bg-[#F3F4F6]">
-      <div ref={box} className="h-[300px] w-full md:h-[420px]" aria-label={t("d.map.aria", { title })} role="region" />
+      <div ref={box} className="h-[300px] w-full md:h-[420px] max-md:h-[260px]" aria-label={t("d.map.aria", { title })} role="region" />
       {status !== "ready" && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-mute" role="status">
           {status === "loading" ? t("map.loading") : t("map.failed")}
