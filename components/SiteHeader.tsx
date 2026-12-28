@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import AccountMenu from "./AccountMenu";
@@ -13,7 +14,9 @@ export default async function SiteHeader() {
   // (links, "new listing" and the account menu stay side by side, never wrapped) takes the remaining width on the right.
   return (<header className="sticky top-0 z-40 border-b border-line bg-white"><div className="mx-auto grid max-w-site grid-cols-[1fr_auto_1fr] items-center gap-x-2 gap-y-2 px-4 py-3 sm:gap-x-4 md:px-10 xl:grid-cols-[1fr_auto_1fr] xl:gap-x-10">
     <div className="justify-self-start"><LanguageSwitcher /></div>
-    <Link href="/" className="col-start-2 justify-self-center text-xl font-bold text-navy">Vizoo<span className="text-amber">Home</span></Link>
+    {/* logo.jpeg is 16:9 with wide white margins: the image renders at 160x90 and the link is a 131x40 window onto the artwork. */}
+    <Link href="/" className="relative col-start-2 block h-10 w-[131px] justify-self-center overflow-hidden">
+      <Image src="/logo.jpeg" alt="VizooHome" width={160} height={90} priority className="absolute left-[-14px] top-[-25.5px] max-w-none" /></Link>
     <nav className="col-span-3 flex flex-wrap items-center justify-self-end gap-x-5 gap-y-1 text-sm font-medium xl:col-span-1 xl:col-start-3 xl:flex-nowrap xl:whitespace-nowrap">
       <SavedLink />
       <div className="flex items-center gap-x-3 whitespace-nowrap">
