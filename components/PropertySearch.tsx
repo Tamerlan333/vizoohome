@@ -34,7 +34,7 @@ export default function PropertySearch({ initial = {}, mapShortcut = false }: { 
   const [type, setType] = useState(initial.type ?? ""); const [building, setBuilding] = useState(initial.building ?? ""); const [rooms, setRooms] = useState(initial.rooms ? String(initial.rooms) : "");
   const [mn, setMn] = useState(initial.minPrice?.toString() ?? ""); const [mx, setMx] = useState(initial.maxPrice?.toString() ?? ""); const [err, setErr] = useState("");
   const [adv, setAdv] = useState(() => formFromFilters(initial)); const land = type === "land";
-  const [advOpen, setAdvOpen] = useState(() => countActive(formFromFilters(initial), { land: initial.type === "land" }) > 0);
+  const [advOpen, setAdvOpen] = useState(() => countActive(formFromFilters(initial), { land: initial.type === "land" }) > 0 || (initial.type !== "land" && !!(initial.building || initial.rooms)));
   function submit(e?: React.FormEvent, draw = false) {
     e?.preventDefault();
     if ((mn && +mn < 0) || (mx && +mx < 0)) return setErr(t("err.neg"));
@@ -57,15 +57,16 @@ export default function PropertySearch({ initial = {}, mapShortcut = false }: { 
       {mapShortcut && <button type="button" onClick={() => submit(undefined, true)} aria-label={t("search.mapArea")} title={t("search.mapArea")} className="mt-[18px] grid h-12 w-12 shrink-0 place-items-center rounded-full bg-amber/10 text-navy transition duration-150 hover:bg-amber/20 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"><MapIcon className="h-[22px] w-[22px]" strokeWidth={1.8} aria-hidden /></button>}</div></div>
     <fieldset className="mt-4"><legend className="text-xs font-medium text-mute">{t("search.type")}</legend>
       <div role="radiogroup" className="mt-1 flex flex-wrap gap-2">{TYPES.map(([v, k, Icon]) => <button key={v} type="button" role="radio" aria-checked={type === v} onClick={() => setType(v)} className={tile(type === v)}><span className={sticker(type === v)}><Icon className="h-3.5 w-3.5" aria-hidden /></span>{t(k)}</button>)}</div></fieldset>
-    {!land && <fieldset className="anim-up mt-4"><legend className="text-xs font-medium text-mute">{t("search.building")}</legend>
-      <div role="radiogroup" className="mt-1 flex flex-wrap gap-2">{BUILDINGS.map(([v, k, Icon]) => <button key={v} type="button" role="radio" aria-checked={building === v} onClick={() => setBuilding(building === v ? "" : v)} className={tile(building === v)}><span className={sticker(building === v)}><Icon className="h-3.5 w-3.5" aria-hidden /></span>{t(k)}</button>)}</div></fieldset>}
-    {!land && <div className="anim-up mt-4"><p id="rl" className="text-xs font-medium text-mute">{t("search.rooms")}</p>
-      <div role="radiogroup" aria-labelledby="rl" className="mt-1 grid grid-cols-3 gap-2 sm:grid-cols-6">{["", "1", "2", "3", "4", "5"].map((v) => <button key={v} type="button" role="radio" aria-checked={rooms === v} onClick={() => setRooms(v)} className={`rounded-lg border px-2 py-2 text-sm transition duration-150 ${rooms === v ? "scale-[1.02] border-amber bg-amber/10 font-semibold" : "border-line bg-white hover:bg-soft"}`}>{v ? (v === "5" ? t("rooms.5") : t("rooms.n", { n: v })) : t("rooms.any")}</button>)}</div></div>}
     <div className="mt-4 grid gap-3 sm:grid-cols-3">
       <label className="text-xs font-medium text-mute">{t("search.min")}<input type="number" min={0} value={mn} onChange={(e) => setMn(e.target.value)} className={inp} /></label>
       <label className="text-xs font-medium text-mute">{t("search.max")}<input type="number" min={0} value={mx} onChange={(e) => setMx(e.target.value)} className={inp} /></label>
       <div className="flex items-end gap-2"><button className="flex-1 rounded-lg bg-amber px-4 py-2.5 font-semibold text-navy transition hover:brightness-95 active:scale-[.97]">{t("search.go")}</button>
         <button type="button" onClick={reset} className="rounded-lg border border-line px-3 py-2.5 text-sm transition active:scale-95">{t("search.reset")}</button></div></div>
-    <AdvancedFilters value={adv} onChange={setAdv} open={advOpen} onToggle={() => setAdvOpen((o) => !o)} land={land} onApply={() => submit()} onReset={() => setAdv(emptyAdvancedForm())} />
+    <AdvancedFilters value={adv} onChange={setAdv} open={advOpen} onToggle={() => setAdvOpen((o) => !o)} land={land} extraActive={land ? 0 : (building ? 1 : 0) + (rooms ? 1 : 0)} onApply={() => submit()} onReset={() => { setAdv(emptyAdvancedForm()); setBuilding(""); setRooms(""); }}>
+      {!land && <fieldset className="anim-up min-w-0 sm:col-span-2 lg:col-span-1"><legend className="text-xs font-medium text-mute">{t("search.building")}</legend>
+        <div role="radiogroup" className="mt-1 flex flex-wrap gap-2">{BUILDINGS.map(([v, k, Icon]) => <button key={v} type="button" role="radio" aria-checked={building === v} onClick={() => setBuilding(building === v ? "" : v)} className={tile(building === v)}><span className={sticker(building === v)}><Icon className="h-3.5 w-3.5" aria-hidden /></span>{t(k)}</button>)}</div></fieldset>}
+      {!land && <div className="anim-up min-w-0 sm:col-span-2"><p id="rl" className="text-xs font-medium text-mute">{t("search.rooms")}</p>
+        <div role="radiogroup" aria-labelledby="rl" className="mt-1 grid grid-cols-3 gap-2 sm:grid-cols-6">{["", "1", "2", "3", "4", "5"].map((v) => <button key={v} type="button" role="radio" aria-checked={rooms === v} onClick={() => setRooms(v)} className={`rounded-lg border px-2 py-2 text-sm transition duration-150 ${rooms === v ? "scale-[1.02] border-amber bg-amber/10 font-semibold" : "border-line bg-white hover:bg-soft"}`}>{v ? (v === "5" ? t("rooms.5") : t("rooms.n", { n: v })) : t("rooms.any")}</button>)}</div></div>}
+    </AdvancedFilters>
     <p role="alert" className="mt-2 min-h-5 text-sm text-[#B91C1C]">{err}</p></form>);
 }
