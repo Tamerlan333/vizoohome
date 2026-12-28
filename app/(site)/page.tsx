@@ -2,7 +2,6 @@ import PropertySearch from "@/components/PropertySearch";
 import PropertyCard from "@/components/PropertyCard";
 import { getI18n } from "@/lib/i18n/server";
 import { listPublished } from "@/lib/listings";
-import ServicesSection from "@/components/ServicesSection";
 export const metadata = { title: "VizooHome | Premium əmlak saytı" };
 export default async function Home() {
   const { t } = await getI18n();
@@ -12,6 +11,5 @@ export default async function Home() {
       <PropertySearch mapShortcut /></div></section>
     <section className="mx-auto max-w-site px-4 pt-16 md:px-10"><h2 className="text-3xl font-bold text-navy">{t("list.title")}</h2>
       {rows.length === 0 ? <p className="anim-up mt-8 rounded-xl border border-line bg-soft p-8 text-center text-mute">{t("home.empty")}</p>
-        : <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{rows.slice(0, 6).map((p, i) => <PropertyCard key={p._id} p={p} index={i} />)}</div>}</section>
-    <ServicesSection /></>);
+        : <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{rows.slice(0, 6).map((p, i) => <PropertyCard key={p._id} p={p} index={i} />)}</div>}</section></>);
 }
