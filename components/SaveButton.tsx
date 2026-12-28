@@ -11,5 +11,5 @@ export default function SaveButton({ id, variant = "icon" }: { id: string; varia
   const icon = <Heart aria-hidden className={`h-4 w-4 ${pop ? "anim-pop" : ""} ${saved ? "fill-amber text-amber" : "text-navy"}`} onAnimationEnd={() => setPop(false)} />;
   return variant === "icon"
     ? <button type="button" aria-pressed={saved} aria-label={label} onClick={onClick} className="rounded-full bg-white p-2 shadow transition active:scale-90">{icon}</button>
-    : <button type="button" aria-pressed={saved} aria-label={label} onClick={onClick} className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-4 py-3 text-sm font-semibold text-navy transition hover:bg-soft active:scale-[.97]">{icon}{t(saved ? "save.on" : "save.add")}</button>;
+    : <button type="button" aria-pressed={saved} aria-label={label} onClick={onClick} className="inline-flex items-center gap-2 rounded-lg border border-line bg-white px-4 py-3 text-sm font-semibold text-navy transition hover:bg-soft active:scale-[.97] max-md:py-2.5">{icon}{t(saved ? "save.on" : "save.add")}</button>;
 }

@@ -14,7 +14,7 @@ export interface FormAccount { phone: string | null; fullName: string; accountTy
 interface Props { refs: FormRefs; account: FormAccount; cost: number; days: number; balance: number; maxImages: number; maxVideos: number; mediaEnabled: boolean; free?: boolean }
 const TYPES = ["apartment", "house", "land", "commercial", "other"] as const;
 const HAS = { building: ["apartment", "house"], rooms: ["apartment", "house", "commercial"], area: ["apartment", "house", "commercial", "other"], land: ["house", "land"], floor: ["apartment", "commercial"], totalFloors: ["apartment", "house", "commercial"], renovated: ["apartment", "house", "commercial"], deed: ["apartment", "house", "land", "commercial"] } as Record<string, string[]>;
-const cls = "mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-ink outline-none focus:border-navy focus:ring-2 focus:ring-amber/40";
+const cls = "mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-ink outline-none focus:border-navy focus:ring-2 focus:ring-amber/40 max-md:min-h-10 max-md:py-1.5 max-md:text-base max-md:placeholder:text-sm";
 const num = (v: string) => (v.trim() === "" ? undefined : Number(v.replace(",", ".")));
 interface Picked { file: File; kind: "image" | "video"; preview: string }
 
@@ -99,18 +99,18 @@ export default function ListingForm({ refs, account, cost, days, balance, maxIma
   const label = "block text-sm font-medium text-ink";
   const flN = show("floor") ? num(f.floor) : undefined, tfN = show("totalFloors") ? num(f.totalFloors) : undefined;
   const floorBad = flN != null && tfN != null && flN > tfN;
-  return (<form onSubmit={submit} className="space-y-6" noValidate>
-    <section className="grid gap-4 sm:grid-cols-2">
+  return (<form onSubmit={submit} className="space-y-6 max-md:space-y-4" noValidate>
+    <section className="grid gap-4 sm:grid-cols-2 max-md:gap-3">
       <label className={label}>{t("f.tx")}<select className={cls} value={f.tx} onChange={(e) => set("tx", e.target.value)}>{opt("sale", t("tx.sale"))}{opt("rent", t("tx.rent"))}</select></label>
       {f.tx === "rent" ? <label className={label}>{t("f.period")}<select className={cls} value={f.period} onChange={(e) => set("period", e.target.value)}>{opt("monthly", t("f.monthly"))}{opt("daily", t("f.daily"))}</select></label> : <span />}
       <label className={label}>{t("search.type")}<select className={cls} value={f.type} onChange={(e) => set("type", e.target.value)}>{TYPES.map((x) => opt(x, t(x === "house" ? "ty.yard-house" : `ty.${x}`)))}</select></label>
       {show("building") && <label className={label}>{t("search.building")}<select className={cls} value={f.building} onChange={(e) => set("building", e.target.value)}>{opt("new", t("bt.new"))}{opt("old", t("bt.old"))}</select></label>}
     </section>
-    <section className="space-y-4">
+    <section className="space-y-4 max-md:space-y-3">
       <label className={label}>{t("f.title")}<input className={cls} value={f.title} onChange={(e) => set("title", e.target.value)} maxLength={150} /></label>
       <label className={label}>{t("f.desc")}<textarea className={cls} rows={5} value={f.description} onChange={(e) => set("description", e.target.value)} maxLength={5000} /></label>
     </section>
-    <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section className="grid gap-4 sm:grid-cols-2 max-md:gap-3 lg:grid-cols-3">
       <label className={label}>{t("f.price")}<input className={cls} inputMode="decimal" value={f.price} onChange={(e) => set("price", e.target.value)} /></label>
       {show("rooms") && <label className={label}>{t("search.rooms")}<input className={cls} inputMode="numeric" value={f.rooms} onChange={(e) => set("rooms", e.target.value)} /></label>}
       {show("area") && <label className={label}>{t("f.area")}<input className={cls} inputMode="decimal" value={f.area} onChange={(e) => set("area", e.target.value)} /></label>}
@@ -122,8 +122,8 @@ export default function ListingForm({ refs, account, cost, days, balance, maxIma
       {show("renovated") && <label className="flex items-center gap-2"><input type="checkbox" checked={f.renovated} onChange={(e) => set("renovated", e.target.checked)} />{t("f.renovated")}</label>}
       {show("deed") && <label className="flex items-center gap-2"><input type="checkbox" checked={f.deed} onChange={(e) => set("deed", e.target.checked)} />{t("f.deed")}</label>}
     </section>
-    <section className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-3">
+    <section className="space-y-4 max-md:space-y-3">
+      <div className="grid gap-4 sm:grid-cols-3 max-md:gap-3">
         <label className={label}>{t("f.city")}<select className={cls} value={f.city} onChange={(e) => { const c = refs.cities.find((x) => String(x.id) === e.target.value); const baku = c?.slug === "baki"; setF((s) => ({ ...s, city: e.target.value, district: baku ? String(refs.districts.find((d) => d.city_id === c!.id)?.id ?? "") : "", metro: baku ? String(refs.metro.find((m) => m.city_id === c!.id)?.id ?? "") : "" })); }}>{opt("", "—")}{refs.cities.map((c) => opt(String(c.id), name(c.name)))}</select></label>
         {isBaku && <label className={label}>{t("f.district")}<select className={cls} value={f.district} onChange={(e) => set("district", e.target.value)}>{districts.map((d) => opt(String(d.id), name(d.name)))}</select></label>}
         {isBaku && <label className={label}>{t("f.metro")}<select className={cls} value={f.metro} onChange={(e) => set("metro", e.target.value)}>{metros.map((m) => opt(String(m.id), name(m.name)))}</select></label>}
@@ -140,18 +140,18 @@ export default function ListingForm({ refs, account, cost, days, balance, maxIma
           {x.preview ? <img src={x.preview} alt="" className="h-full w-full object-cover" /> : <span className="flex h-full items-center justify-center p-1 text-center text-xs text-mute">▶ {x.file.name}</span>}
           <button type="button" onClick={() => removeFile(i)} aria-label={t("f.remove")} className="absolute right-1 top-1 h-6 w-6 rounded-full bg-navy/80 text-xs text-white">×</button></li>)}</ul>}</>)}
     </section>
-    <section className="grid gap-4 sm:grid-cols-3">
+    <section className="grid gap-4 sm:grid-cols-3 max-md:gap-3">
       <label className={label}>{t("f.contactName")}<input className={cls} value={f.contactName} onChange={(e) => set("contactName", e.target.value)} autoComplete="name" /></label>
       <label className={label}>{t("f.contactPhone")}<input className={cls} type="tel" inputMode="tel" value={f.contactPhone} onChange={(e) => set("contactPhone", e.target.value)} placeholder="+994 50 123 45 67" /></label>
       <label className={label}>{t("f.whatsapp")}<input className={cls} type="tel" inputMode="tel" value={f.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} /></label>
     </section>
     {!account.phone && account.accountType === "personal" && <section className="rounded-lg border border-line bg-soft p-3 text-sm"><p className="mb-2 text-mute">{t("f.profileNeeded")}</p><div className="flex gap-4">{(["personal", "company"] as const).map((x) => <label key={x} className="flex items-center gap-2"><input type="radio" name="acc" checked={f.accountType === x} onChange={() => set("accountType", x)} />{t(`f.acc.${x}`)}</label>)}</div></section>}
-    {needCompany && <section className="grid gap-4 sm:grid-cols-2"><label className={label}>{t("f.companyName")}<input className={cls} value={f.companyName} onChange={(e) => set("companyName", e.target.value)} /></label><label className={label}>{t("f.voen")}<input className={cls} inputMode="numeric" maxLength={10} value={f.voen} onChange={(e) => set("voen", e.target.value)} /></label></section>}
+    {needCompany && <section className="grid gap-4 sm:grid-cols-2 max-md:gap-3"><label className={label}>{t("f.companyName")}<input className={cls} value={f.companyName} onChange={(e) => set("companyName", e.target.value)} /></label><label className={label}>{t("f.voen")}<input className={cls} inputMode="numeric" maxLength={10} value={f.voen} onChange={(e) => set("voen", e.target.value)} /></label></section>}
     <label className="flex items-center gap-2 text-sm text-ink"><input type="checkbox" checked={f.autoRenew} onChange={(e) => set("autoRenew", e.target.checked)} />{t("f.autoRenew")}</label>
     <div className="space-y-2 border-t border-line pt-5">
       {err && <p role="alert" className="text-sm text-red-600">{err}</p>}
       {!afford && <p role="status" className="rounded-lg border border-amber/40 bg-amber/10 p-3 text-sm text-navy">{t("cr.low", { n: cost })} <Link href="#credits" className="font-semibold underline">{t("cr.buyNow")}</Link></p>}
-      <button disabled={busy || !afford} className="w-full rounded-lg bg-amber px-5 py-3.5 font-semibold text-navy transition hover:brightness-95 active:scale-[.99] disabled:cursor-not-allowed disabled:opacity-50">{busy ? step || "…" : t("f.submit")}</button>
+      <button disabled={busy || !afford} className="w-full rounded-lg bg-amber px-5 py-3.5 font-semibold text-navy transition hover:brightness-95 active:scale-[.99] max-md:py-2.5 max-md:text-sm disabled:cursor-not-allowed disabled:opacity-50">{busy ? step || "…" : t("f.submit")}</button>
       <p className="text-xs text-mute">{free ? t("f.adminFree") : t("f.submitNote", { n: cost, d: days })}</p>
     </div>
   </form>);

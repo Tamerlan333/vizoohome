@@ -8,5 +8,5 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
   const next = safeNext((await searchParams).next);
   if (await getUser()) redirect(next);
   const { t } = await getI18n();
-  return (<div className="mx-auto max-w-md px-4 py-10 md:py-16"><h1 className="text-3xl font-bold text-navy">{t("auth.registerTitle")}</h1><p className="mb-6 mt-2 text-sm text-mute">{t("auth.registerSub")}</p><AuthForm mode="register" next={next} /></div>);
+  return (<div className="mx-auto max-w-md px-4 py-10 md:py-16 max-md:py-6"><h1 className="text-3xl font-bold text-navy max-md:text-2xl">{t("auth.registerTitle")}</h1><p className="mb-6 mt-2 text-sm text-mute max-md:mb-4 max-md:mt-1">{t("auth.registerSub")}</p><AuthForm mode="register" next={next} /></div>);
 }

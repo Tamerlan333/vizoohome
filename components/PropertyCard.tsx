@@ -14,7 +14,7 @@ import { img, locationOf, normalizeType, titleOf, type Property } from "@/lib/pr
 const ARROW =
   "absolute top-1/2 z-10 inline-flex h-8 min-w-8 -translate-y-1/2 items-center justify-center rounded-full shadow ring-1 ring-black/5 backdrop-blur-sm transition duration-150 before:absolute before:-inset-1.5 hover:scale-105 active:scale-95 " +
   "opacity-0 group-hover/img:opacity-100 group-focus-within/img:opacity-100 focus-visible:opacity-100 " +
-  "[@media(hover:none)]:opacity-100 [@media(pointer:coarse)]:opacity-100 [@media(hover:none)]:h-11 [@media(hover:none)]:min-w-11 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-w-11";
+  "[@media(hover:none)]:opacity-100 [@media(pointer:coarse)]:opacity-100 [@media(hover:none)]:h-11 [@media(hover:none)]:min-w-11 [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:min-w-11 max-md:!h-9 max-md:!min-w-9";
 const ARROW_NEUTRAL = "bg-white/90 text-navy hover:bg-white";
 const ARROW_DETAILS = "gap-1 bg-amber px-3 text-xs font-semibold text-navy hover:brightness-95";
 
@@ -58,7 +58,7 @@ export default function PropertyCard({ p, index = 0 }: { p: Property; index?: nu
   };
 
   return (<article className="card anim-up relative overflow-hidden rounded-xl border border-line bg-white shadow-sm" style={{ animationDelay: `${Math.min(index, 8) * 40}ms` }}>
-    <div className={`group/img relative aspect-[4/3] overflow-hidden bg-slate-200 ${controls ? "touch-pan-y" : ""}`}
+    <div className={`group/img relative aspect-[4/3] overflow-hidden bg-slate-200 max-md:aspect-[16/10] ${controls ? "touch-pan-y" : ""}`}
       {...(controls ? { role: "group", "aria-roledescription": "carousel", "aria-label": titleOf(p, lang) } : {})}
       onPointerEnter={() => warm(idx)} onFocusCapture={() => warm(idx)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onKeyDown={onKeyDown}>
       {/* Clicking or tapping the picture opens the detail page. Keyboard users use the title link below, so this one is not a tab stop. */}
@@ -81,7 +81,7 @@ export default function PropertyCard({ p, index = 0 }: { p: Property; index?: nu
         : <Link href={href} aria-label={t("card.details")} className={`${ARROW} ${ARROW_DETAILS} right-2`}>{t("card.details")}<ChevronRight className="h-4 w-4 shrink-0" aria-hidden /></Link>)}
     </div>
     <Link href={href} className="block">
-      <div className="space-y-1 p-4"><p className="text-2xl font-bold text-navy">{formatPrice(p.price, p.currency, lang, p.transaction === "rent" ? t("price.month") : "")}</p>
-        <h3 className="break-words font-medium">{titleOf(p, lang)}</h3><p className="text-sm text-mute">{meta}</p></div></Link>
+      <div className="space-y-1 p-4 max-md:space-y-0.5 max-md:p-3"><p className="text-2xl font-bold text-navy max-md:text-lg">{formatPrice(p.price, p.currency, lang, p.transaction === "rent" ? t("price.month") : "")}</p>
+        <h3 className="break-words font-medium max-md:text-[15px] max-md:leading-snug">{titleOf(p, lang)}</h3><p className="text-sm text-mute max-md:text-[13px]">{meta}</p></div></Link>
     <div className="absolute right-3 top-3"><SaveButton id={p._id} /></div></article>);
 }
