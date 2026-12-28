@@ -7,8 +7,9 @@ const num = "w-full min-w-0 rounded-lg border border-line bg-white px-3 py-2.5 t
 function Pill({ on, onClick, children, radio }: { on: boolean; onClick: () => void; children: React.ReactNode; radio?: boolean }) {
   return <button type="button" {...(radio ? { role: "radio", "aria-checked": on } : { "aria-pressed": on })} onClick={onClick} className={pill(on)}>{on && <Check className="h-4 w-4" aria-hidden />}{children}</button>;
 }
-export default function AdvancedFilters({ value, onChange, open, onToggle, land, onApply, onReset }: { value: AdvancedForm; onChange: (v: AdvancedForm) => void; open: boolean; onToggle: () => void; land: boolean; onApply: () => void; onReset: () => void }) {
-  const { t } = useI18n(); const err = validateAdvanced(value, { land }); const n = countActive(value, { land });
+/** children: extra filters owned by PropertySearch (building type, rooms), shown first in the grid; extraActive: how many of them are set. */
+export default function AdvancedFilters({ value, onChange, open, onToggle, land, extraActive = 0, onApply, onReset, children }: { value: AdvancedForm; onChange: (v: AdvancedForm) => void; open: boolean; onToggle: () => void; land: boolean; extraActive?: number; onApply: () => void; onReset: () => void; children?: React.ReactNode }) {
+  const { t } = useI18n(); const err = validateAdvanced(value, { land }); const n = countActive(value, { land }) + extraActive;
   const set = (p: Partial<AdvancedForm>) => onChange({ ...value, ...p });
   const field = (id: string, label: string, minK: "minArea" | "minFloor", maxK: "maxArea" | "maxFloor", e: string | undefined, int: boolean) => (
     <fieldset className="min-w-0"><legend className="text-xs font-medium text-mute">{label}</legend>
@@ -23,6 +24,7 @@ export default function AdvancedFilters({ value, onChange, open, onToggle, land,
     <div id="adv-panel" role="region" aria-label={t("adv.panel")} inert={!open} className={`grid transition-[grid-template-rows] duration-200 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
       <div className="min-h-0 overflow-hidden"><div className="mt-2 rounded-xl border border-line bg-soft p-4">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {children}
           {!land && <fieldset><legend className="text-xs font-medium text-mute">{t("adv.repair")}</legend>
             <div role="radiogroup" aria-label={t("adv.repair")} className="mt-1 flex flex-wrap gap-2">
               <Pill radio on={value.repair === ""} onClick={() => onChange(pickRepair(value, ""))}>{t("adv.any")}</Pill>
