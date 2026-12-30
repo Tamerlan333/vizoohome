@@ -4,7 +4,6 @@ export const LANG_NAMES: Record<Lang, string> = { az: "Azərbaycan dili", ru: "�
 export const isLang = (v: unknown): v is Lang => typeof v === "string" && (LANGS as readonly string[]).includes(v);
 const R: [string, string, string, string][] = [
 ["a11y.skip", "Əsas məzmuna keç", "Перейти к содержимому", "Skip to content"],
-["nav.buy", "Alqı-satqı", "Купить", "Buy"], ["nav.rent", "Kirayə", "Аренда", "Rent"],
 ["nav.saved", "Saxlanmış elanlar", "Сохранённые объявления", "Saved listings"],
 ["nav.savedStar", "Saxlanılmış elanlar", "Сохранённые объявления", "Saved listings"],
 ["nav.lang", "{code}. Dili dəyiş: {next}", "{code}. Сменить язык: {next}", "{code}. Change language: {next}"],
@@ -65,8 +64,7 @@ const R: [string, string, string, string][] = [
 ["sub.title", "Mənzilinizi Peşəkar Şəkildə Təqdim Edək", "Профессионально представим вашу недвижимость", "Let Us Present Your Property Professionally"],
 ["sub.note", "Elanlar platformada birbaşa yayımlanmır. Müraciətiniz nəzərdən keçirildikdən sonra təqdimatın hazırlanması üçün sizinlə əlaqə saxlanılır.", "Объявления не публикуются напрямую. После рассмотрения заявки с вами свяжутся для подготовки презентации.", "Listings are not published directly. After your request is reviewed, we contact you to prepare the presentation."],
 ["sub.hint", "Mesaj əvvəlcədən yazılır; göndərmək üçün WhatsApp-da «Göndər» düyməsinə özünüz basmalısınız.", "Сообщение подготовлено заранее; отправить его нужно самостоятельно в WhatsApp.", "The message is pre-filled; you must press Send in WhatsApp yourself."],
-["foot.desc", "Video təqdimatlı, keyfiyyətə nəzarət edilən əmlak platforması.", "Платформа недвижимости с видеопрезентациями и контролем качества.", "A real estate platform with video presentations and quality control."],
-["foot.contact", "Əlaqə məlumatları və sosial şəbəkə keçidləri konfiqurasiyadan əlavə olunacaq.", "Контакты и ссылки на соцсети будут добавлены через конфигурацию.", "Contact details and social links will be added through configuration."],
+["foot.phone", "Telefon", "Телефон", "Phone"],
 ["nf.title", "Əmlak tapılmadı", "Объект не найден", "Property not found"], ["nf.back", "Əmlaklara qayıt", "К объектам", "Back to listings"],
 ["wa.prop", "Salam! {t} elanı haqqında məlumat almaq istəyirəm.", "Здравствуйте! Хочу получить информацию об объекте: {t}.", "Hello! I would like information about: {t}."],
 ["meta.title", "VizooHome | Video təqdimatlı premium əmlak", "VizooHome | Премиальная недвижимость с видео", "VizooHome | Premium real estate with video"],
