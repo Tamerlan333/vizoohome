@@ -8,8 +8,20 @@ body{color:#1E293B;background:#fff;font-family:Inter,system-ui,sans-serif}
 .pnl[data-open=true]{opacity:1;transform:none;visibility:visible;pointer-events:auto}
 .nl{position:relative}.nl::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:#FF9D23;transform:scaleX(0);transition:transform .18s ease}
 .nl:hover::after,.nl:focus-visible::after{transform:scaleX(1)}
-.lg{position:relative;padding:.25rem .4rem;font-size:.75rem;font-weight:600;color:#64748B;transition:color .15s}
-.lg[aria-pressed=true]{color:#0B192C}.lg::after{content:"";position:absolute;left:.4rem;right:.4rem;bottom:0;height:2px;background:#FF9D23;transform:scaleX(0);transition:transform .18s ease}.lg[aria-pressed=true]::after{transform:scaleX(1)}
+/* Header language button: the old label slides up and out while the new one rises into the same grid cell. */
+.lang-btn{display:grid;place-items:center;width:2.25rem;height:2.25rem;margin-right:-.5rem;overflow:hidden;border-radius:.5rem;font-size:.8125rem;font-weight:600;letter-spacing:.02em;color:#0B192C;transition:background-color .18s ease}
+.lang-btn>span{grid-area:1/1}.lang-out{opacity:0;animation:lang-out .26s ease-in}.lang-in{animation:lang-in .34s cubic-bezier(.22,.61,.36,1) .06s backwards}
+@keyframes lang-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-10px)}}
+@keyframes lang-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* Header star (saved listings): amber outline, on a pale amber disc on the saved page; a click turns it a quarter (it lands on itself) over a fading glow. */
+.star-link{position:relative;display:grid;place-items:center;width:2.25rem;height:2.25rem;flex-shrink:0;border-radius:50%;color:#FF9D23;transition:background-color .25s ease}
+.star-link svg{transition:transform .25s ease}
+.star-link[aria-current]{background:#FF9D231F}
+@media (hover:hover){.lang-btn:hover{background:#F8FAFC}.star-link:hover svg{transform:scale(1.1)}}
+.star-pop{animation:star-pop .7s cubic-bezier(.22,.61,.36,1)}
+.star-link>.star-glow{position:absolute;inset:-4px;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,#FF9D2366,#FF9D2322 60%,transparent);animation:star-glow .65s ease-out}
+@keyframes star-pop{0%{transform:none}45%{transform:rotate(60deg) scale(1.14)}100%{transform:rotate(90deg)}}
+@keyframes star-glow{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:0;transform:scale(1.25)}}
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.anim-up{animation:up .24s ease-out both}
 @keyframes pg{from{opacity:.0}to{opacity:1}}.anim-page{animation:pg .2s ease-out}
 @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.18)}100%{transform:scale(1)}}.anim-pop{animation:pop .22s ease-out}
