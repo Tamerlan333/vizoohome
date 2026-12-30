@@ -6,6 +6,8 @@ const R: [string, string, string, string][] = [
 ["a11y.skip", "Əsas məzmuna keç", "Перейти к содержимому", "Skip to content"],
 ["nav.buy", "Alqı-satqı", "Купить", "Buy"], ["nav.rent", "Kirayə", "Аренда", "Rent"],
 ["nav.saved", "Saxlanmış elanlar", "Сохранённые объявления", "Saved listings"],
+["nav.savedStar", "Saxlanılmış elanlar", "Сохранённые объявления", "Saved listings"],
+["nav.lang", "{code}. Dili dəyiş: {next}", "{code}. Сменить язык: {next}", "{code}. Change language: {next}"],
 ["tab.sale", "Satış", "Продажа", "Sale"], ["tab.rent", "Kirayə", "Аренда", "Rent"],
 ["search.aria", "Əmlak axtarışı", "Поиск недвижимости", "Property search"],
 ["search.location", "Yer", "Местоположение", "Location"],

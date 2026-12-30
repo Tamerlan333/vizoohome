@@ -26,8 +26,9 @@ function syncMapArea(reason: "reset" | "submit"): string | undefined {
   return detail.poly;
 }
 export interface Initial extends Partial<AdvFilters> { transaction?: string; city?: string; districts?: string[]; settlements?: string[]; metro?: string[]; type?: string; building?: string; rooms?: number; minPrice?: number; maxPrice?: number; polygon?: GeoPolygon }
-/** mapShortcut (home page only): map button next to the location field; opens the results page with the draw tool armed. */
-export default function PropertySearch({ initial = {}, mapShortcut = false }: { initial?: Initial; mapShortcut?: boolean }) {
+/** mapShortcut (home page only): map button next to the location field; opens the results page with the draw tool armed.
+ *  backdrop (home page only): decoration painted over the card's background but under all of its content. */
+export default function PropertySearch({ initial = {}, mapShortcut = false, backdrop }: { initial?: Initial; mapShortcut?: boolean; backdrop?: React.ReactNode }) {
   const { t } = useI18n(); const r = useRouter();
   const [tx, setTx] = useState(initial.transaction === "rent" ? "rent" : "sale");
   const [sel, setSel] = useState<Selection>(() => normalize({ city: initial.city, districts: initial.districts, settlements: initial.settlements, metro: initial.metro }));
@@ -51,7 +52,7 @@ export default function PropertySearch({ initial = {}, mapShortcut = false }: { 
     r.push(`/properties?${q}`);
   }
   function reset() { setTx("sale"); setSel(emptySelection()); setType(""); setBuilding(""); setRooms(""); setMn(""); setMx(""); setErr(""); setAdv(emptyAdvancedForm()); setAdvOpen(false); syncMapArea("reset"); r.push("/properties"); }
-  return (<form onSubmit={submit} className="rounded-xl bg-white p-4 text-ink shadow-sm max-md:p-3" aria-label={t("search.aria")}>
+  return (<form onSubmit={submit} className={`rounded-xl bg-white p-4 text-ink shadow-sm max-md:p-3 ${backdrop ? "relative [&>:not(canvas)]:relative" : ""}`} aria-label={t("search.aria")}>{backdrop}
     <div role="tablist" className="mb-4 flex gap-2 max-md:mb-3">{(["sale", "rent"] as const).map((v) => <button key={v} type="button" role="tab" aria-selected={tx === v} onClick={() => setTx(v)} className={`rounded-lg px-4 py-2 text-sm font-semibold transition-colors ${tx === v ? "bg-navy text-white" : "bg-soft"}`}>{t(`tab.${v}`)}</button>)}</div>
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"><div className="flex items-start gap-3 sm:col-span-2 max-md:min-w-0 max-md:gap-2"><div className="min-w-0 flex-1"><LocationPicker value={sel} onChange={setSel} /></div>
       {mapShortcut && <button type="button" onClick={() => submit(undefined, true)} aria-label={t("search.mapArea")} title={t("search.mapArea")} className="mt-[18px] grid h-12 w-12 max-md:mt-5 max-md:h-10 max-md:w-10 shrink-0 place-items-center rounded-full bg-amber/10 text-navy transition duration-150 hover:bg-amber/20 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber"><MapIcon className="h-[22px] w-[22px]" strokeWidth={1.8} aria-hidden /></button>}</div></div>

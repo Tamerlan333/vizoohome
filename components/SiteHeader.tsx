@@ -10,16 +10,16 @@ import { getUser } from "@/lib/supabase/server";
 export default async function SiteHeader() {
   const { t } = await getI18n(); const user = await getUser(); const role = user ? await getRole(user.id) : "user";
   const displayName = ((user?.user_metadata?.full_name as string | undefined)?.trim() || user?.email?.split("@")[0] || user?.phone || t("nav.profile")).slice(0, 40);
-  // Below xl: 3-column grid, logo centred, nav on its own row. From xl up: one row, switcher left, logo centred, the whole nav
-  // (links, "new listing" and the account menu stay side by side, never wrapped) takes the remaining width on the right.
-  return (<header className="sticky top-0 z-40 border-b border-line bg-white"><div className="mx-auto grid max-w-site grid-cols-[1fr_auto_1fr] items-center gap-x-2 gap-y-2 px-4 py-3 sm:gap-x-4 md:px-10 xl:grid-cols-[1fr_auto_1fr] xl:gap-x-10 max-md:py-2">
-    <div className="justify-self-start"><LanguageSwitcher /></div>
+  // From md up: one row across the full header, logo at the left edge, language at the right edge. Below md the nav box dissolves
+  // (max-md:contents) into two rows: logo, star and language on top, "new listing" and the account underneath.
+  return (<header className="sticky top-0 z-40 border-b border-line bg-white"><div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-3 gap-y-1 px-4 py-3 md:px-10 max-md:gap-x-1 max-md:py-1.5">
     <LogoLink />
-    <nav className="col-span-3 flex flex-wrap items-center justify-self-end gap-x-5 gap-y-1 text-sm font-medium xl:col-span-1 xl:col-start-3 xl:flex-nowrap xl:whitespace-nowrap max-md:gap-x-2 max-md:justify-self-stretch max-md:text-xs">
+    <nav className="flex items-center gap-x-4 whitespace-nowrap text-sm font-medium max-md:contents">
       <SavedLink />
-      <div className="flex items-center gap-x-3 whitespace-nowrap max-md:ml-auto max-md:gap-x-2.5">
-      <Link href="/new-listing" className="inline-flex items-center gap-1.5 rounded-lg bg-amber px-4 py-2.5 font-semibold text-navy transition hover:brightness-95 active:scale-[.97] max-md:gap-1 max-md:px-2.5 max-md:py-2.5 max-md:[&>svg]:h-3.5 max-md:[&>svg]:w-3.5"><Plus size={18} strokeWidth={2.5} aria-hidden="true" />{t("nav.submit")}</Link>
+      <div className="flex items-center gap-x-3 max-md:col-span-3 max-md:row-start-2 max-md:justify-between max-md:text-xs max-md:font-medium">
+      <Link href="/new-listing" className="inline-flex items-center gap-1.5 rounded-lg bg-amber px-3 py-2 font-semibold text-navy transition hover:brightness-95 active:scale-[.97] max-md:gap-1 max-md:px-2 max-md:py-2 max-md:[&>svg]:h-3.5 max-md:[&>svg]:w-3.5"><Plus size={18} strokeWidth={2.5} aria-hidden="true" />{t("nav.submit")}</Link>
       {user ? <AccountMenu name={displayName} staff={role !== "user"} /> : <Link href="/login" className="nl py-2 max-md:py-2.5">{t("nav.login")}</Link>}
       </div>
-    </nav></div></header>);
+    </nav>
+    <LanguageSwitcher /></div></header>);
 }
