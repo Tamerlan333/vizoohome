@@ -24,7 +24,7 @@ export default async function NewListingPage() {
       {!free && <CreditsColumn packs={regular} balance={account.balance} cost={settings.listing_cost} days={settings.listing_days} />}
       {!free && <CampaignColumn pack={campaign} cost={settings.listing_cost} />}
       <section aria-label={t("nl.title")} className="rounded-2xl border border-line bg-white p-5 md:p-6 max-md:p-4">
-        <ListingForm refs={{ cities: refs.cities, districts: refs.districts, metro: refs.metro }} account={{ phone: account.phone, fullName: account.fullName, accountType: account.accountType, hasCompany: account.hasCompany }}
+        <ListingForm userId={user.id} refs={{ cities: refs.cities, districts: refs.districts, metro: refs.metro }} account={{ phone: account.phone, fullName: account.fullName, accountType: account.accountType, hasCompany: account.hasCompany }}
           cost={settings.listing_cost} days={settings.listing_days} balance={account.balance} maxImages={settings.max_images} maxVideos={settings.max_videos} mediaEnabled={r2Configured()} free={free} />
       </section>
     </div></div>);

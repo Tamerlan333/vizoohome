@@ -3,11 +3,13 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n/client";
 import { startPayment } from "@/lib/epoint/browser";
+import { saveDraftNow } from "@/lib/listing-draft";
 /** Buys one credit package through ePoint. <PayButton packageId={3} label="Al" /> */
 export default function PayButton({ packageId, label, className }: { packageId: number; label: string; className?: string }) {
   const { t, lang } = useI18n(); const router = useRouter(); const [busy, setBusy] = useState(false); const [err, setErr] = useState("");
   async function go() {
     setBusy(true); setErr("");
+    await saveDraftNow(); // paying leaves the site: keep the half-written listing
     const r = await startPayment({ packageId, language: lang });
     if (r.ok) return;
     if (r.error === "auth") return router.push("/login?next=/new-listing");
