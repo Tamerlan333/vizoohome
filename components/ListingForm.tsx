@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import LocationPinPicker, { pinMapConfig } from "@/components/LocationPinPicker";
 import { useI18n } from "@/lib/i18n/client";
+import { deleteDraft, hasContent, readDraft, setDraftSaver, writeDraft } from "@/lib/listing-draft";
 import { ACCEPT, extOf, kindOf, maxBytes } from "@/lib/media";
 import { normalizePhone } from "@/lib/phone";
 import type { Names } from "@/lib/refs";
@@ -11,16 +12,17 @@ import { createClient } from "@/lib/supabase/client";
 
 export interface FormRefs { cities: { id: number; slug: string; name: Names }[]; districts: { id: number; city_id: number; name: Names }[]; metro: { id: number; city_id: number; name: Names }[] }
 export interface FormAccount { phone: string | null; fullName: string; accountType: "personal" | "company"; hasCompany: boolean }
-interface Props { refs: FormRefs; account: FormAccount; cost: number; days: number; balance: number; maxImages: number; maxVideos: number; mediaEnabled: boolean; free?: boolean }
+interface Props { userId: string; refs: FormRefs; account: FormAccount; cost: number; days: number; balance: number; maxImages: number; maxVideos: number; mediaEnabled: boolean; free?: boolean }
 const TYPES = ["apartment", "house", "land", "commercial", "other"] as const;
 const HAS = { building: ["apartment", "house"], rooms: ["apartment", "house", "commercial"], area: ["apartment", "house", "commercial", "other"], land: ["house", "land"], floor: ["apartment", "commercial"], totalFloors: ["apartment", "house", "commercial"], renovated: ["apartment", "house", "commercial"], deed: ["apartment", "house", "land", "commercial"] } as Record<string, string[]>;
 const cls = "mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-ink outline-none focus:border-navy focus:ring-2 focus:ring-amber/40 max-md:min-h-10 max-md:py-1.5 max-md:text-base max-md:placeholder:text-sm";
 const num = (v: string) => (v.trim() === "" ? undefined : Number(v.replace(",", ".")));
 interface Picked { file: File; kind: "image" | "video"; preview: string }
 
-export default function ListingForm({ refs, account, cost, days, balance, maxImages, maxVideos, mediaEnabled, free = false }: Props) {
+export default function ListingForm({ userId, refs, account, cost, days, balance, maxImages, maxVideos, mediaEnabled, free = false }: Props) {
   const { t, lang } = useI18n(); const router = useRouter(); const fileInput = useRef<HTMLInputElement>(null);
-  const [f, setF] = useState({ tx: "sale", period: "monthly", type: "apartment", building: "new", title: "", description: "", price: "", rooms: "", area: "", land: "", floor: "", totalFloors: "", renovated: false, deed: false, city: "", district: "", metro: "", address: "", contactName: account.fullName, contactPhone: account.phone ?? "", whatsapp: "", autoRenew: true, accountType: account.accountType, companyName: "", voen: "" });
+  const blank = () => ({ tx: "sale", period: "monthly", type: "apartment", building: "new", title: "", description: "", price: "", rooms: "", area: "", land: "", floor: "", totalFloors: "", renovated: false, deed: false, city: "", district: "", metro: "", address: "", contactName: account.fullName, contactPhone: account.phone ?? "", whatsapp: "", autoRenew: true, accountType: account.accountType, companyName: "", voen: "" });
+  const [f, setF] = useState(blank);
   const [pin, setPin] = useState<{ lat: number; lng: number } | null>(null); const [files, setFiles] = useState<Picked[]>([]);
   const [busy, setBusy] = useState(false); const [step, setStep] = useState(""); const [err, setErr] = useState("");
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((s) => ({ ...s, [k]: v }));
@@ -31,6 +33,28 @@ export default function ListingForm({ refs, account, cost, days, balance, maxIma
   const metros = useMemo(() => (city ? refs.metro.filter((m) => m.city_id === city.id) : []), [city, refs.metro]);
   const mapOk = pinMapConfig().ok; const afford = free || balance >= cost; const needCompany = f.accountType === "company" && !account.hasCompany;
   const counts = { image: files.filter((x) => x.kind === "image").length, video: files.filter((x) => x.kind === "video").length };
+
+  // The draft is saved when the customer presses "buy" (PayButton) and restored when they come back to this page.
+  const [restored, setRestored] = useState<"all" | "textOnly" | null>(null);
+  const latest = useRef({ f, pin, files }); latest.current = { f, pin, files };
+  useEffect(() => setDraftSaver(async () => {
+    const { f, pin, files } = latest.current;
+    if (hasContent(f, pin, files.length)) await writeDraft(userId, { savedAt: Date.now(), fields: f, pin, files: files.map(({ file, kind }) => ({ file, kind })) });
+  }), [userId]);
+  useEffect(() => {
+    let off = false;
+    void readDraft<typeof f>(userId).then((d) => {
+      if (off || !d) return;
+      setF((s) => ({ ...s, ...d.fields })); setPin(d.pin);
+      setFiles(d.files.map((x) => ({ ...x, preview: x.kind === "image" ? URL.createObjectURL(x.file) : "" })));
+      setRestored(d.filesLost ? "textOnly" : "all");
+    });
+    return () => { off = true; };
+  }, [userId]);
+  function discardDraft() {
+    files.forEach((x) => x.preview && URL.revokeObjectURL(x.preview));
+    setF(blank()); setPin(null); setFiles([]); setErr(""); setRestored(null); void deleteDraft(userId);
+  }
 
   function addFiles(list: FileList | null) {
     if (!list) return; const next = [...files]; let bad = "";
@@ -78,6 +102,7 @@ export default function ListingForm({ refs, account, cost, days, balance, maxIma
         address: f.address.trim() || undefined, latitude: pin?.lat, longitude: pin?.lng, contact_name: f.contactName.trim() || undefined, contact_phone: phone, whatsapp_phone: f.whatsapp.trim() ? normalizePhone(f.whatsapp) : undefined, auto_renew: f.autoRenew };
       const { data: id, error } = await sb.rpc("create_listing", { p: body });
       if (error || typeof id !== "string") throw new Error(error?.message ?? "failed");
+      await deleteDraft(userId); // the listing now exists: do not offer it again
       void fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event: "listing_created", id }), keepalive: true }).catch(() => {}); // Telegram
       if (files.length && mediaEnabled) {
         setStep(t("f.step.upload"));
@@ -100,6 +125,8 @@ export default function ListingForm({ refs, account, cost, days, balance, maxIma
   const flN = show("floor") ? num(f.floor) : undefined, tfN = show("totalFloors") ? num(f.totalFloors) : undefined;
   const floorBad = flN != null && tfN != null && flN > tfN;
   return (<form onSubmit={submit} className="space-y-6 max-md:space-y-4" noValidate>
+    {restored && <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber/40 bg-amber/10 p-3 text-sm text-navy">
+      <span>{t(restored === "textOnly" ? "f.draftNoFiles" : "f.draftRestored")}</span><button type="button" onClick={discardDraft} className="font-semibold underline">{t("f.draftClear")}</button></div>}
     <section className="grid gap-4 sm:grid-cols-2 max-md:gap-3">
       <label className={label}>{t("f.tx")}<select className={cls} value={f.tx} onChange={(e) => set("tx", e.target.value)}>{opt("sale", t("tx.sale"))}{opt("rent", t("tx.rent"))}</select></label>
       {f.tx === "rent" ? <label className={label}>{t("f.period")}<select className={cls} value={f.period} onChange={(e) => set("period", e.target.value)}>{opt("monthly", t("f.monthly"))}{opt("daily", t("f.daily"))}</select></label> : <span />}
